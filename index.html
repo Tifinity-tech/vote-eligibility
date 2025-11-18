@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presidential Election</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <main class="Container"> 
+    <header>
+        <h1>Presidential Election 2025/2026</h1>
+        <p>Please check if you can vote</p>
+    </header>
+    <form class="eligibilityForm" id="votingForm">
+        <div class="field">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" placeholder="Enter Your Name">
+       </div>
+        <div class="field">
+            <label for="age">Age:</label>
+            <input type="number" id="age" placeholder="Enter Your Age">
+        </div>
+        <button type="submit" class="Vote">Check</button>
+    </form>
+    <p class="voteResult" style="display: block;"></p>
+   </main>
+
+   <script>
+     const form = document.getElementById('votingForm');
+     const voteResult = document.querySelector('.voteResult');
+
+     form.addEventListener('submit', function(e) {
+         e.preventDefault();
+         const name = document.getElementById('name').value.trim();
+         const age = parseInt(document.getElementById('age').value);
+
+         if (!name || isNaN(age)) { 
+             alert("Please enter valid details.");
+             return;
+         }
+
+         if (age < 18) {
+             voteResult.textContent = `Sorry ${name}, you cannot vote. You must be at least 18 years old.`;
+             voteResult.className = 'voteResult ineligible'
+         } else {
+             voteResult.textContent = `Thank you ${name}, you are eligible to vote!`;
+             voteResult.className = 'voteResult eligible'
+         }
+     });
+   </script>
+</body>
+</html>
